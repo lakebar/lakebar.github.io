@@ -205,7 +205,7 @@
     </div>
     <div class="top-actions">
       <button class="icon-btn" id="reloadBtn" title="Обновить из GitHub" aria-label="Обновить">↻</button>
-      <a class="icon-btn" href="https://nachalnik67.github.io/lakebar/" target="_blank" rel="noopener" title="Открыть сайт" aria-label="Открыть сайт">↗&#xFE0E;</a>
+      <a class="icon-btn" href="https://lakebar.github.io/" target="_blank" rel="noopener" title="Открыть сайт" aria-label="Открыть сайт">↗&#xFE0E;</a>
       <button class="icon-btn" id="settingsBtn" title="Настройки" aria-label="Настройки">⚙</button>
     </div>
   </div>
@@ -227,7 +227,7 @@
         <div class="step-num">1</div>
         <div>
           <b>Создайте одноразовый ключ доступа на GitHub</b>
-          <p>Нажмите кнопку ниже. В разделе <i>Repository access</i> выберите <b>Only select repositories → lakebar</b>, в <i>Repository permissions</i> включите <b>Contents → Read and write</b> и нажмите <b>Generate token</b>.</p>
+          <p>Нажмите кнопку ниже. В поле <i>Resource owner</i> выберите организацию <b>lakebar</b>, в <i>Repository access</i> — <b>Only select repositories → lakebar.github.io</b>, в <i>Repository permissions</i> включите <b>Contents → Read and write</b> и нажмите <b>Generate token</b>.</p>
         </div>
       </div>
       <div class="step">
@@ -347,8 +347,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-const OWNER = 'NACHALNIK67';
-const REPO = 'lakebar';
+const OWNER = 'lakebar';
+const REPO = 'lakebar.github.io';
 const BRANCH = 'main';
 const FILE_PATH = 'menu.json';
 const TOKEN_KEY = 'lakebar-gh-token';
@@ -422,8 +422,8 @@ async function verifyAndLoad(candidateToken){
     ghFetch(`/repos/${OWNER}/${REPO}/contents/${FILE_PATH}?ref=${BRANCH}`)
   ]);
   if (repoRes.status === 401 || fileRes.status === 401) throw new Error('Неверный или просроченный ключ (401). Проверьте токен.');
-  if (repoRes.status === 403 || fileRes.status === 403) throw new Error('Недостаточно прав (403). Нужен доступ Contents: Read and write к репозиторию lakebar.');
-  if (repoRes.status === 404 || fileRes.status === 404) throw new Error('Не найден репозиторий или menu.json (404). Убедитесь, что в ключе выбран репозиторий lakebar.');
+  if (repoRes.status === 403 || fileRes.status === 403) throw new Error('Недостаточно прав (403). Нужен доступ Contents: Read and write к репозиторию lakebar.github.io (Resource owner: lakebar).');
+  if (repoRes.status === 404 || fileRes.status === 404) throw new Error('Не найден репозиторий или menu.json (404). Убедитесь, что выбран Resource owner: lakebar и репозиторий lakebar.github.io.');
   if (!repoRes.ok || !fileRes.ok) throw new Error(`Ошибка GitHub (${fileRes.status}). Попробуйте позже.`);
 
   const repoInfo = await repoRes.json();

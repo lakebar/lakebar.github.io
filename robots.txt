@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /lakebar/admin.html
 Disallow: /admin.html
 
-Sitemap: https://nachalnik67.github.io/lakebar/sitemap.xml
+Sitemap: https://lakebar.github.io/sitemap.xml
