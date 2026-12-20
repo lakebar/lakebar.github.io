@@ -3,21 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lake Bar: меню напитков</title>
-<meta name="description" content="Меню бара Lake Bar: лимонады, коктейли и кофе. Выберите напитки и отправьте заказ в Telegram.">
+<title>Lake Bar: барное меню у воды, коктейли, лимонады и кофе</title>
+<meta name="description" content="Онлайн-меню бара Lake Bar у воды: авторские и классические коктейли Lake Star, Апероль, Мохито, освежающие лимонады и свежесваренный кофе. Быстрый заказ напитков к бассейну и столикам в Telegram.">
+<meta name="keywords" content="Lake Bar, бар у воды, меню бара, коктейли, лимонады, кофе, Lake Star, Апероль, Мохито, заказ напитков в Telegram">
+<meta name="robots" content="index, follow">
 <meta name="theme-color" content="#f4efe6">
+<link rel="canonical" href="https://nachalnik67.github.io/lakebar/">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Lake Bar">
 <meta property="og:url" content="https://nachalnik67.github.io/lakebar/">
-<meta property="og:title" content="Lake Bar: меню">
-<meta property="og:description" content="Лимонады, коктейли и кофе у воды. Заказ через Telegram.">
+<meta property="og:title" content="Lake Bar: барное меню у воды">
+<meta property="og:description" content="Лимонады, коктейли и кофе у воды. Выберите напитки и отправьте готовый заказ в Telegram за 2 касания.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Lake Bar: барное меню у воды">
+<meta name="twitter:description" content="Лимонады, коктейли и кофе у воды. Быстрый заказ в Telegram.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%231e433b'/><text x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='30' font-weight='600' fill='%23f4efe6'>LB</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BarOrPub",
+  "name": "Lake Bar",
+  "description": "Бар у воды с авторскими и классическими коктейлями, освежающими лимонадами и свежесваренным кофе.",
+  "url": "https://nachalnik67.github.io/lakebar/",
+  "servesCuisine": "Коктейли, лимонады, кофе",
+  "sameAs": ["https://t.me/Cheb_urash"],
+  "hasMenu": {
+    "@type": "Menu",
+    "name": "Меню Lake Bar",
+    "hasMenuSection": [
+      {
+        "@type": "MenuSection",
+        "name": "Безалкогольные",
+        "hasMenuItem": [
+          {"@type": "MenuItem", "name": "Лимонад маракуйя", "description": "Маракуйя, сок лайма, сироп, мята, газированная вода"},
+          {"@type": "MenuItem", "name": "Ягодный лимонад", "description": "Ягодное пюре, сироп, мята, газированная вода"},
+          {"@type": "MenuItem", "name": "Мохито б/а", "description": "Сок лайма, сироп, мята, лайм, газированная вода"}
+        ]
+      },
+      {
+        "@type": "MenuSection",
+        "name": "Коктейли",
+        "hasMenuItem": [
+          {"@type": "MenuItem", "name": "Lake Star", "description": "Ванильная водка, сироп, игристое вино, маракуйя"},
+          {"@type": "MenuItem", "name": "Апероль", "description": "Ликёр Aperol, игристое вино, газированная вода"},
+          {"@type": "MenuItem", "name": "Мохито", "description": "Светлый ром, сироп, сок лайма, мята, газированная вода"},
+          {"@type": "MenuItem", "name": "Виски-кола", "description": "Виски, кола"},
+          {"@type": "MenuItem", "name": "Лампа Аладдина", "description": "Джин, тоник"}
+        ]
+      },
+      {
+        "@type": "MenuSection",
+        "name": "Горячие напитки",
+        "hasMenuItem": [
+          {"@type": "MenuItem", "name": "Капучино", "description": "Эспрессо и нежная молочная пена"},
+          {"@type": "MenuItem", "name": "Эспрессо", "description": "Насыщенный и крепкий"},
+          {"@type": "MenuItem", "name": "Американо", "description": "Эспрессо и горячая вода"}
+        ]
+      }
+    ]
+  }
+}
+</script>
 <style>
   :root{
     --bg:#f4efe6;
     --surface:#ebe4d7;
+    --surface-2:#e3dac9;
     --ink:#1d1b18;
     --muted:#5f574b;
     --rule:#d3c8b4;
@@ -41,11 +96,11 @@
   button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   a{color:inherit}
   :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .wrap{max-width:860px;margin:0 auto;padding:0 22px}
+  .wrap{max-width:880px;margin:0 auto;padding:0 22px}
 
   /* Header */
   .hero{
-    padding:48px 0 36px;
+    padding:44px 0 34px;
     border-bottom:1px solid var(--rule);
   }
   .hero-top{
@@ -57,25 +112,71 @@
     letter-spacing:.12em;
     text-transform:uppercase;
     color:var(--muted);
-    padding-bottom:20px;
+    padding-bottom:18px;
     border-bottom:1px solid var(--rule);
+  }
+  .hero-main{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:22px;
+    margin-top:24px;
+    align-items:end;
+  }
+  @media(min-width:720px){
+    .hero-main{
+      grid-template-columns:1.35fr 1fr;
+      gap:36px;
+    }
   }
   .hero h1{
     font-family:var(--font-serif);
     font-weight:600;
-    font-size:clamp(54px,13vw,96px);
-    line-height:.94;
+    font-size:clamp(56px,13vw,98px);
+    line-height:.92;
     letter-spacing:-.02em;
-    margin:26px 0 14px;
     color:var(--ink);
   }
-  .hero p{
+  .hero-lead{
     color:var(--muted);
-    font-size:16px;
-    max-width:460px;
+    font-size:15.5px;
+    line-height:1.55;
+    margin-top:14px;
+    max-width:440px;
   }
 
-  /* Category Tabs */
+  /* Concrete facts strip (asymmetric editorial proportions) */
+  .facts{
+    display:grid;
+    grid-template-columns:1.15fr 1fr 1fr;
+    border-top:1px solid var(--rule);
+    padding-top:16px;
+    gap:14px;
+  }
+  @media(min-width:720px){
+    .facts{
+      border-top:0;
+      border-left:1px solid var(--rule);
+      padding-top:0;
+      padding-left:24px;
+      grid-template-columns:1fr;
+      gap:12px;
+    }
+  }
+  .fact{display:flex;flex-direction:column;gap:2px}
+  .fact strong{
+    font-family:var(--font-serif);
+    font-size:26px;
+    font-weight:600;
+    line-height:1.05;
+    color:var(--ink);
+  }
+  .fact span{
+    font-size:12.5px;
+    color:var(--muted);
+    line-height:1.3;
+  }
+
+  /* Category Tabs with smooth sliding indicator */
   .tabs{
     position:sticky;
     top:0;
@@ -83,30 +184,136 @@
     background:var(--bg);
     border-bottom:1px solid var(--rule);
   }
-  .tabs .wrap{
+  .tabs-track{
+    position:relative;
     display:flex;
-    gap:22px;
+    gap:24px;
     overflow-x:auto;
     scrollbar-width:none;
   }
-  .tabs .wrap::-webkit-scrollbar{display:none}
+  .tabs-track::-webkit-scrollbar{display:none}
   .tab{
+    position:relative;
     white-space:nowrap;
     padding:15px 0 13px;
     font-size:14px;
     font-weight:500;
     color:var(--muted);
-    border-bottom:2px solid transparent;
-    transition:color .15s,border-color .15s;
+    transition:color .2s ease;
   }
   .tab[aria-current="true"]{
     color:var(--accent);
-    border-bottom-color:var(--accent);
     font-weight:600;
   }
+  .tab-line{
+    position:absolute;
+    left:0;
+    bottom:0;
+    height:2px;
+    width:0;
+    background:var(--accent);
+    pointer-events:none;
+  }
 
-  /* Menu */
-  section.cat{padding:42px 0 6px}
+  /* Asymmetric Featured Picks ("Выбор бара") */
+  .featured{
+    padding:34px 0 6px;
+  }
+  .featured-kicker{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:12px;
+    font-size:12px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:14px;
+  }
+  .featured-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:14px;
+  }
+  @media(min-width:680px){
+    .featured-grid{
+      grid-template-columns:1.38fr 1fr;
+      gap:16px;
+    }
+  }
+  .feat-card{
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    gap:16px;
+    padding:22px 22px 20px;
+    border:1px solid var(--rule);
+    background:var(--surface);
+    border-radius:2px;
+    transition:border-color .2s ease,background .2s ease;
+  }
+  .feat-card.primary{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:var(--accent-ink);
+  }
+  .feat-card.in-cart{border-color:var(--accent)}
+  .feat-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:8px;
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+  }
+  .feat-card.primary .feat-top{color:rgba(244,239,230,.78)}
+  .feat-card:not(.primary) .feat-top{color:var(--muted)}
+  .feat-title{
+    font-family:var(--font-serif);
+    font-weight:600;
+    font-size:clamp(28px,5.5vw,36px);
+    line-height:1;
+    margin-top:8px;
+  }
+  .feat-desc{
+    font-size:14px;
+    margin-top:8px;
+    line-height:1.45;
+  }
+  .feat-card.primary .feat-desc{color:rgba(244,239,230,.84)}
+  .feat-card:not(.primary) .feat-desc{color:var(--muted)}
+  .feat-foot{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding-top:12px;
+    border-top:1px solid var(--rule);
+  }
+  .feat-card.primary .feat-foot{border-top-color:rgba(244,239,230,.24)}
+  .feat-price{font-size:15px;font-weight:600}
+  .feat-card.primary .add{
+    border-color:var(--accent-ink);
+    color:var(--accent-ink);
+  }
+  .feat-card.primary .add:active{
+    background:var(--accent-ink);
+    color:var(--accent);
+  }
+  @media(hover:hover){
+    .feat-card.primary .add:hover{
+      background:var(--accent-ink);
+      color:var(--accent);
+    }
+  }
+  .feat-card.primary .stepper{border-color:var(--accent-ink)}
+  .feat-card.primary .stepper button{color:var(--accent-ink)}
+  .feat-card.primary .stepper button:last-child{background:var(--accent-ink);color:var(--accent)}
+  .feat-card.primary .stepper output{color:var(--accent-ink)}
+
+  /* Menu Sections */
+  section.cat{padding:40px 0 6px}
   .cat-head{
     display:flex;
     flex-wrap:wrap;
@@ -210,12 +417,13 @@
     line-height:1;
     display:grid;
     place-items:center;
-    transition:background .15s,color .15s,border-color .15s;
+    transition:background .15s,color .15s,border-color .15s,transform .15s;
   }
   .add:active{
     background:var(--accent);
     border-color:var(--accent);
     color:var(--accent-ink);
+    transform:scale(.94);
   }
   @media(hover:hover){
     .add:hover{
@@ -239,12 +447,15 @@
     color:var(--accent);
     display:grid;
     place-items:center;
+    transition:opacity .12s;
   }
+  .stepper button:active{opacity:.75}
   .stepper button:last-child{
     background:var(--accent);
     color:var(--accent-ink);
   }
   .stepper output{
+    display:inline-block;
     min-width:26px;
     text-align:center;
     font-size:14px;
@@ -303,6 +514,7 @@
     color:var(--muted);
     font-size:14.5px;
     margin-top:6px;
+    max-width:420px;
   }
   .btns{
     display:flex;
@@ -320,7 +532,8 @@
     text-decoration:none;
     min-height:46px;
     border:1px solid var(--accent);
-    transition:background .15s,color .15s;
+    transition:background .15s,color .15s,transform .15s;
+    will-change:transform;
   }
   .btn.primary{
     background:var(--accent);
@@ -408,7 +621,7 @@
     pointer-events:auto;
     transition:transform .28s ease,opacity .2s ease,visibility 0s;
   }
-  .cartbar b{font-size:15px;font-weight:600}
+  .cartbar b{font-size:15px;font-weight:600;display:inline-block}
   .cartbar button{
     background:var(--bg);
     color:var(--ink);
@@ -529,28 +742,155 @@
 
 <header class="hero">
   <div class="wrap">
-    <div class="hero-top">
+    <div class="hero-top anim-hero">
       <span>Бар у воды</span>
-      <span>Онлайн-меню</span>
+      <span>Заказ в Telegram</span>
     </div>
-    <h1>Lake Bar</h1>
-    <p>Лимонады, коктейли и кофе. Отметьте напитки ниже и отправьте заказ в Telegram.</p>
+    <div class="hero-main">
+      <div>
+        <h1 class="anim-hero">Lake Bar</h1>
+        <p class="hero-lead anim-hero">Готовим холодные лимонады, классические и фирменные коктейли, варим кофе. Выберите напитки, укажите место у бассейна или столик, и заказ сам соберётся в сообщение для бара.</p>
+      </div>
+      <div class="facts anim-hero" aria-label="О баре в цифрах">
+        <div class="fact"><strong id="factCount">11</strong><span id="factLabel">напитков сегодня в наличии</span></div>
+        <div class="fact"><strong>3–5 мин</strong><span>готовим сразу после заказа</span></div>
+        <div class="fact"><strong>2 касания</strong><span>текст заказа подставится сам</span></div>
+      </div>
+    </div>
   </div>
 </header>
 
-<nav class="tabs" aria-label="Разделы меню"><div class="wrap" id="tabs"></div></nav>
+<nav class="tabs" aria-label="Разделы барного меню">
+  <div class="wrap">
+    <div class="tabs-track" id="tabs">
+      <button class="tab" data-target="soft" aria-current="true">Безалкогольные</button>
+      <button class="tab" data-target="cocktails" aria-current="false">Коктейли</button>
+      <button class="tab" data-target="hot" aria-current="false">Горячие напитки</button>
+      <span class="tab-line" id="tabLine" aria-hidden="true"></span>
+    </div>
+  </div>
+</nav>
 
-<main class="wrap" id="menu"></main>
+<main class="wrap">
+  <section class="featured" id="featured" aria-label="Выбор бара"></section>
+
+  <!-- Static pre-rendered menu for instant search indexing (SEO) before live menu.json hydration -->
+  <div id="menu">
+    <section class="cat" id="soft">
+      <div class="cat-head">
+        <h2>Безалкогольные</h2>
+        <p class="note">Освежающие лимонады: для всех возрастов</p>
+      </div>
+      <div class="grid">
+        <article class="item" data-key="passion-lemonade">
+          <div class="info">
+            <div class="name"><span class="name-text">Лимонад маракуйя</span><span class="tag hit">Хит</span></div>
+            <div class="desc">Маракуйя, сок лайма, сироп, мята, газированная вода</div>
+          </div>
+          <div class="ctrl"></div>
+        </article>
+        <article class="item" data-key="berry-lemonade">
+          <div class="info">
+            <div class="name"><span class="name-text">Ягодный лимонад</span></div>
+            <div class="desc">Ягодное пюре, сироп, мята, газированная вода</div>
+          </div>
+          <div class="ctrl"></div>
+        </article>
+        <article class="item" data-key="mojito-na">
+          <div class="info">
+            <div class="name"><span class="name-text">Мохито б/а</span><span class="tag soft">Без алкоголя</span></div>
+            <div class="desc">Сок лайма, сироп, мята, лайм, газированная вода</div>
+          </div>
+          <div class="ctrl"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="cat" id="cocktails">
+      <div class="cat-head">
+        <h2>Коктейли</h2>
+        <p class="note">Только для гостей старше 18 лет</p>
+      </div>
+      <div class="grid">
+        <article class="item" data-key="lake-star">
+          <div class="info">
+            <div class="name"><span class="name-text">Lake Star</span><span class="tag hit">Хит</span><span class="tag alc">18+</span></div>
+            <div class="desc">Ванильная водка, сироп, игристое вино, маракуйя</div>
+          </div>
+          <div class="ctrl"></div>
+        </article>
+        <article class="item" data-key="aperol">
+          <div class="info">
+            <div class="name"><span class="name-text">Апероль</span><span class="tag alc">18+</span></div>
+            <div class="desc">Ликёр Aperol, игристое вино, газированная вода</div>
+          </div>
+          <div class="ctrl"></div>
+        </article>
+        <article class="item" data-key="mojito">
+          <div class="info">
+            <div class="name"><span class="name-text">Мохито</span><span class="tag alc">18+</span></div>
+            <div class="desc">Светлый ром, сироп, сок лайма, мята, газированная вода</div>
+          </div>
+          <div class="ctrl"></div>
+        </article>
+        <article class="item" data-key="whiskey-cola">
+          <div class="info">
+            <div class="name"><span class="name-text">Виски-кола</span><span class="tag alc">18+</span></div>
+            <div class="desc">Виски, кола</div>
+          </div>
+          <div class="ctrl"></div>
+        </article>
+        <article class="item" data-key="aladdin-lamp">
+          <div class="info">
+            <div class="name"><span class="name-text">Лампа Аладдина</span><span class="tag alc">18+</span></div>
+            <div class="desc">Джин, тоник</div>
+          </div>
+          <div class="ctrl"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="cat" id="hot">
+      <div class="cat-head">
+        <h2>Горячие напитки</h2>
+        <p class="note">Свежесваренный кофе</p>
+      </div>
+      <div class="grid">
+        <article class="item" data-key="cappuccino">
+          <div class="info">
+            <div class="name"><span class="name-text">Капучино</span></div>
+            <div class="desc">Эспрессо и нежная молочная пена</div>
+          </div>
+          <div class="ctrl"></div>
+        </article>
+        <article class="item" data-key="espresso">
+          <div class="info">
+            <div class="name"><span class="name-text">Эспрессо</span></div>
+            <div class="desc">Насыщенный и крепкий</div>
+          </div>
+          <div class="ctrl"></div>
+        </article>
+        <article class="item" data-key="americano">
+          <div class="info">
+            <div class="name"><span class="name-text">Американо</span></div>
+            <div class="desc">Эспрессо и горячая вода</div>
+          </div>
+          <div class="ctrl"></div>
+        </article>
+      </div>
+    </section>
+  </div>
+</main>
 
 <div class="wrap">
   <section class="contacts" id="contacts">
     <div>
-      <h2>Заказать или спросить</h2>
-      <p>Отвечаем в Telegram</p>
+      <h2>Написать бармену</h2>
+      <p>Нужен напиток по вашему вкусу или есть вопрос по составу? Напишите напрямую в Telegram.</p>
     </div>
     <div class="btns">
-      <a class="btn primary" href="https://t.me/Cheb_urash" target="_blank" rel="noopener">Написать в Telegram</a>
-      <a class="btn secondary" href="https://pay.cloudtips.ru/p/b596e7d7" target="_blank" rel="noopener">Оставить чаевые</a>
+      <a class="btn primary" data-magnetic href="https://t.me/Cheb_urash" target="_blank" rel="noopener">Открыть Telegram</a>
+      <a class="btn secondary" data-magnetic href="https://pay.cloudtips.ru/p/b596e7d7" target="_blank" rel="noopener">Оставить чаевые</a>
     </div>
   </section>
 
@@ -577,7 +917,7 @@
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheettitle">
   <h3><span id="sheettitle">Ваш заказ</span><button id="clearcart">Очистить</button></h3>
   <div id="lines"></div>
-  <label for="place">Где вы? (столик, шезлонг, беседка)</label>
+  <label for="place">Где вы? (у бассейна, столик, шезлонг)</label>
   <input id="place" placeholder="Например: у бассейна" autocomplete="off">
   <label for="comment">Комментарий</label>
   <textarea id="comment" rows="2" placeholder="Без льда, поменьше сиропа…"></textarea>
@@ -588,6 +928,7 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/animejs/dist/bundles/anime.umd.min.js" defer></script>
 <script>
 const GH_API = 'https://api.github.com/repos/NACHALNIK67/lakebar/contents/menu.json?ref=main';
 const TG_USER = 'Cheb_urash';
@@ -595,7 +936,7 @@ const TAGS = { hit:['Хит','hit'], soft:['Без алкоголя','soft'], al
 const DEFAULT_DATA = {
   hideUnavailable: true,
   categories: [
-    { id:'soft', title:'Безалкогольные', note:'Лимонады для всех возрастов', items:[
+    { id:'soft', title:'Безалкогольные', note:'Освежающие лимонады: для всех возрастов', items:[
       { id:'passion-lemonade', name:'Лимонад маракуйя', desc:'Маракуйя, сок лайма, сироп, мята, газированная вода', price:null, tags:['hit'], available:true },
       { id:'berry-lemonade',  name:'Ягодный лимонад',  desc:'Ягодное пюре, сироп, мята, газированная вода', price:null, tags:[], available:true },
       { id:'mojito-na',       name:'Мохито б/а',       desc:'Сок лайма, сироп, мята, лайм, газированная вода', price:null, tags:['soft'], available:true },
@@ -608,7 +949,7 @@ const DEFAULT_DATA = {
       { id:'aladdin-lamp', name:'Лампа Аладдина', desc:'Джин, тоник', price:null, tags:['alc'], available:true },
     ]},
     { id:'hot', title:'Горячие напитки', note:'Свежесваренный кофе', items:[
-      { id:'cappuccino', name:'Капучино',  desc:'Эспрессо и молочная пена', price:null, tags:[], available:true },
+      { id:'cappuccino', name:'Капучино',  desc:'Эспрессо и нежная молочная пена', price:null, tags:[], available:true },
       { id:'espresso',   name:'Эспрессо',  desc:'Насыщенный и крепкий', price:null, tags:[], available:true },
       { id:'americano',  name:'Американо', desc:'Эспрессо и горячая вода', price:null, tags:[], available:true },
     ]},
@@ -623,14 +964,21 @@ const decodeB64 = b64 => {
   const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
   return new TextDecoder().decode(bytes);
 };
+const reducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const runAnim = (targets, props) => {
+  if (reducedMotion() || !window.anime || typeof window.anime.animate !== 'function') return;
+  try { window.anime.animate(targets, props); } catch(e) {}
+};
 
 let DATA = DEFAULT_DATA;
 let ITEM_MAP = {};
 let cart = {};
+let hasHydrated = false;
 try { cart = JSON.parse(localStorage.getItem('lakebar-cart')) || {}; } catch(e) {}
 const save = () => localStorage.setItem('lakebar-cart', JSON.stringify(cart));
 const rub = n => Number(n).toLocaleString('ru-RU') + ' ₽';
 const findItem = id => ITEM_MAP[id];
+const plural = (n, f) => f[(n % 10 === 1 && n % 100 !== 11) ? 0 : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? 1 : 2];
 
 function rebuildMap(){
   ITEM_MAP = {};
@@ -643,9 +991,17 @@ function rebuildMap(){
   if (changed) save();
 }
 
-function showSkeleton(){
-  $('#tabs').innerHTML = '';
-  $('#menu').innerHTML = `<section class="cat"><div class="grid">${'<div class="skeleton-row"><div class="skel-line w55"></div><div class="skel-line w85"></div></div>'.repeat(4)}</div></section>`;
+function moveTabLine(tabEl, instant = false){
+  const line = $('#tabLine');
+  if (!line || !tabEl) return;
+  const x = tabEl.offsetLeft;
+  const w = tabEl.offsetWidth;
+  if (instant || reducedMotion() || !window.anime || typeof window.anime.animate !== 'function') {
+    line.style.transform = `translateX(${x}px)`;
+    line.style.width = `${w}px`;
+    return;
+  }
+  runAnim(line, { translateX: x, width: w, duration: 280, ease: 'outCubic' });
 }
 
 const io = new IntersectionObserver(entries => {
@@ -655,6 +1011,7 @@ const io = new IntersectionObserver(entries => {
         const on = t.dataset.target === en.target.id;
         t.setAttribute('aria-current', on);
         if (on) {
+          moveTabLine(t);
           const bar = t.parentElement;
           bar.scrollTo({ left: t.offsetLeft - bar.clientWidth / 2 + t.offsetWidth / 2, behavior: 'smooth' });
         }
@@ -663,17 +1020,73 @@ const io = new IntersectionObserver(entries => {
   });
 }, { rootMargin: '-35% 0px -60% 0px' });
 
+const revealIO = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      revealIO.unobserve(en.target);
+      runAnim(en.target, { opacity: [0.35, 1], translateY: [10, 0], duration: 380, ease: 'outQuad' });
+    }
+  });
+}, { threshold: 0.08 });
+
+function renderFeatured(cats){
+  const host = $('#featured');
+  const picks = [];
+  cats.forEach(c => (c.items || []).forEach(it => {
+    if (it.available !== false && (it.tags || []).includes('hit')) {
+      picks.push({ item: it, catTitle: c.title });
+    }
+  }));
+  // Prioritize signature cocktail first so the larger left card highlights Lake Star
+  picks.sort((a, b) => ((b.item.tags || []).includes('alc') ? 1 : 0) - ((a.item.tags || []).includes('alc') ? 1 : 0));
+  const top = picks.slice(0, 2);
+  if (!top.length) {
+    host.innerHTML = '';
+    host.style.display = 'none';
+    return;
+  }
+  host.style.display = '';
+  host.innerHTML = `
+    <div class="featured-kicker">
+      <span>Выбор бара</span>
+      <span>Чаще всего заказывают</span>
+    </div>
+    <div class="featured-grid">${top.map((p, idx) => `
+      <article class="feat-card${idx === 0 ? ' primary' : ''}" data-key="${esc(p.item.id)}">
+        <div>
+          <div class="feat-top">
+            <span>${esc(p.catTitle)}</span>
+            <span>${(p.item.tags || []).includes('alc') ? '18+ · Хит' : 'Без алкоголя · Хит'}</span>
+          </div>
+          <h2 class="feat-title">${esc(p.item.name)}</h2>
+          ${p.item.desc ? `<p class="feat-desc">${esc(cleanText(p.item.desc))}</p>` : ''}
+        </div>
+        <div class="feat-foot">
+          <span class="feat-price">${p.item.price ? rub(p.item.price) : 'В наличии сегодня'}</span>
+          <div class="ctrl"></div>
+        </div>
+      </article>`).join('')}
+    </div>`;
+}
+
 function render(){
   rebuildMap();
+  const allCats = DATA.categories || [];
+  const availCount = allCats.reduce((sum, c) => sum + (c.items || []).filter(it => it.available !== false).length, 0);
+  $('#factCount').textContent = String(availCount);
+  $('#factLabel').textContent = `${plural(availCount, ['напиток', 'напитка', 'напитков'])} сегодня в наличии`;
+
   const hideUnavail = DATA.hideUnavailable !== false;
-  const visibleCats = (DATA.categories || []).map(c => {
+  const visibleCats = allCats.map(c => {
     const items = (c.items || []).filter(it => hideUnavail ? it.available !== false : true);
     return { ...c, items };
   }).filter(c => c.items.length > 0);
 
   $('#tabs').innerHTML = visibleCats.map((c, i) =>
     `<button class="tab" data-target="${esc(c.id)}" aria-current="${i === 0}">${esc(c.title)}</button>`
-  ).join('');
+  ).join('') + `<span class="tab-line" id="tabLine" aria-hidden="true"></span>`;
+
+  renderFeatured(allCats);
 
   if (!visibleCats.length) {
     $('#menu').innerHTML = `<div class="empty-menu"><b>Меню обновляется</b>Загляните чуть позже или напишите нам в Telegram.</div>`;
@@ -699,20 +1112,29 @@ function render(){
         }).join('')}
         </div>
       </section>`).join('');
-    document.querySelectorAll('.item:not(.unavail)').forEach(updateItem);
   }
 
+  document.querySelectorAll('[data-key]:not(.unavail):not(.line)').forEach(updateCard);
+
   io.disconnect();
-  document.querySelectorAll('section.cat').forEach(s => io.observe(s));
+  revealIO.disconnect();
+  document.querySelectorAll('section.cat').forEach(s => {
+    io.observe(s);
+    if (hasHydrated) revealIO.observe(s);
+  });
+  const firstTab = document.querySelector('.tab[aria-current="true"]');
+  if (firstTab) requestAnimationFrame(() => moveTabLine(firstTab, true));
   updateCart();
 }
 
-function updateItem(el){
+function updateCard(el){
   const k = el.dataset.key, it = findItem(k);
   if (!it || it.available === false) return;
   const q = cart[k] || 0, name = esc(it.name);
   el.classList.toggle('in-cart', q > 0);
-  el.querySelector('.ctrl').innerHTML = q
+  const ctrl = el.querySelector('.ctrl');
+  if (!ctrl) return;
+  ctrl.innerHTML = q
     ? `<div class="stepper"><button data-act="dec" aria-label="Убрать ${name}">−</button><output>${q}</output><button data-act="inc" aria-label="Добавить ещё ${name}">+</button></div>`
     : `<button class="add" data-act="inc" aria-label="Добавить ${name} в заказ">+</button>`;
 }
@@ -723,17 +1145,22 @@ function change(k, d){
   cart[k] = Math.max(0, (cart[k] || 0) + d);
   if (!cart[k]) delete cart[k];
   save();
-  const el = document.querySelector(`.item[data-key="${CSS.escape(k)}"]`);
-  if (el) updateItem(el);
-  updateCart();
+  document.querySelectorAll(`[data-key="${CSS.escape(k)}"]:not(.line)`).forEach(el => {
+    updateCard(el);
+    const out = el.querySelector('output');
+    if (out) runAnim(out, { scale: [1.3, 1], duration: 240, ease: 'outBack' });
+  });
+  updateCart(true);
 }
 
-function updateCart(){
+function updateCart(animateCount = false){
   const keys = Object.keys(cart).filter(k => ITEM_MAP[k] && ITEM_MAP[k].available !== false);
   const count = keys.reduce((s, k) => s + cart[k], 0);
   const total = keys.reduce((s, k) => s + (Number(ITEM_MAP[k].price) || 0) * cart[k], 0);
   $('#cartbar').classList.toggle('show', count > 0);
-  $('#cartcount').textContent = `${count} ${plural(count, ['позиция', 'позиции', 'позиций'])}` + (total ? ` · ${rub(total)}` : '');
+  const cc = $('#cartcount');
+  cc.textContent = `${count} ${plural(count, ['позиция', 'позиции', 'позиций'])}` + (total ? ` · ${rub(total)}` : '');
+  if (animateCount && count > 0) runAnim(cc, { scale: [1.08, 1], duration: 220, ease: 'outQuad' });
   $('#lines').innerHTML = keys.map(k => {
     const it = ITEM_MAP[k];
     return `
@@ -744,8 +1171,6 @@ function updateCart(){
   if (!count) closeSheet();
   updateTgLink();
 }
-
-const plural = (n, f) => f[(n % 10 === 1 && n % 100 !== 11) ? 0 : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? 1 : 2];
 
 function orderText(){
   const keys = Object.keys(cart).filter(k => ITEM_MAP[k] && ITEM_MAP[k].available !== false);
@@ -772,13 +1197,22 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]');
   if (b) { const k = b.closest('[data-key]').dataset.key; change(k, b.dataset.act === 'inc' ? 1 : -1); return; }
   const tab = e.target.closest('.tab');
-  if (tab) { const sec = document.getElementById(tab.dataset.target); if (sec) sec.scrollIntoView(); }
+  if (tab) {
+    moveTabLine(tab);
+    const sec = document.getElementById(tab.dataset.target);
+    if (sec) sec.scrollIntoView();
+  }
 });
 $('#opencart').onclick = openSheet;
 $('#closecart').onclick = closeSheet;
 $('#overlay').onclick = closeSheet;
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
-$('#clearcart').onclick = () => { cart = {}; save(); document.querySelectorAll('.item:not(.unavail)').forEach(updateItem); updateCart(); };
+$('#clearcart').onclick = () => {
+  cart = {};
+  save();
+  document.querySelectorAll('[data-key]:not(.unavail):not(.line)').forEach(updateCard);
+  updateCart();
+};
 $('#place').oninput = updateTgLink;
 $('#comment').oninput = updateTgLink;
 $('#sendtg').onclick = () => {
@@ -792,6 +1226,33 @@ $('#toggleLegal').onclick = () => {
   $('#toggleLegal').setAttribute('aria-expanded', open);
 };
 
+// Subtle cursor-responsive CTA buttons on desktop pointers (inspired by Motion)
+if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reducedMotion()) {
+  document.querySelectorAll('[data-magnetic]').forEach(btn => {
+    btn.addEventListener('pointermove', e => {
+      const r = btn.getBoundingClientRect();
+      const dx = ((e.clientX - r.left) / r.width - 0.5) * 6;
+      const dy = ((e.clientY - r.top) / r.height - 0.5) * 4;
+      btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+    });
+    btn.addEventListener('pointerleave', () => {
+      btn.style.transform = '';
+    });
+  });
+}
+
+window.addEventListener('resize', () => {
+  const activeTab = document.querySelector('.tab[aria-current="true"]');
+  if (activeTab) moveTabLine(activeTab, true);
+});
+
+function playIntro(){
+  if (reducedMotion() || !window.anime || typeof window.anime.animate !== 'function') return;
+  const st = window.anime.stagger ? window.anime.stagger(70) : 0;
+  runAnim('.anim-hero', { opacity: [0.25, 1], translateY: [12, 0], duration: 520, delay: st, ease: 'outCubic' });
+  runAnim('.feat-card', { opacity: [0.3, 1], translateY: [14, 0], duration: 520, delay: 140, ease: 'outCubic' });
+}
+
 async function fetchWithTimeout(url, opts = {}, ms = 5000){
   const ctrl = new AbortController();
   const id = setTimeout(() => ctrl.abort(), ms);
@@ -800,7 +1261,9 @@ async function fetchWithTimeout(url, opts = {}, ms = 5000){
 }
 
 async function loadMenu(){
-  showSkeleton();
+  // Render immediately with default data so buttons & featured block are interactive right away (no flash)
+  render();
+  hasHydrated = true;
   try {
     const r = await fetchWithTimeout(GH_API, { cache: 'no-store', headers: { Accept: 'application/vnd.github+json' } });
     if (r.ok) {
@@ -819,13 +1282,11 @@ async function loadMenu(){
       if (parsed2 && Array.isArray(parsed2.categories)) { DATA = parsed2; render(); return; }
     }
   } catch(e) {}
-
-  DATA = DEFAULT_DATA;
-  render();
 }
 
 $('#year').textContent = new Date().getFullYear();
 loadMenu();
+window.addEventListener('load', playIntro);
 </script>
 </body>
 </html>
