@@ -75,11 +75,11 @@
     --surface:#ebe4d7;
     --surface-2:#e3dac9;
     --ink:#1d1b18;
-    --muted:#5f574b;
+    --muted:#524b40;
     --rule:#d3c8b4;
     --accent:#1e433b;
     --accent-ink:#f4efe6;
-    --rust:#8c4a32;
+    --rust:#7d3e28;
     --font:'Golos Text',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
     --font-serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
   }
@@ -97,6 +97,12 @@
   button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   a{color:inherit}
   :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .skip-link{
+    position:absolute;left:-9999px;top:0;
+    background:var(--accent);color:var(--accent-ink);
+    padding:10px 16px;font-size:14px;font-weight:600;text-decoration:none;z-index:100;
+  }
+  .skip-link:focus{left:12px;top:12px}
   .wrap{max-width:880px;margin:0 auto;padding:0 22px}
 
   /* Header */
@@ -268,7 +274,7 @@
     letter-spacing:.1em;
     text-transform:uppercase;
   }
-  .feat-card.primary .feat-top{color:rgba(244,239,230,.78)}
+  .feat-card.primary .feat-top{color:#e8e2d7}
   .feat-card:not(.primary) .feat-top{color:var(--muted)}
   .feat-title{
     font-family:var(--font-serif);
@@ -282,7 +288,7 @@
     margin-top:8px;
     line-height:1.45;
   }
-  .feat-card.primary .feat-desc{color:rgba(244,239,230,.84)}
+  .feat-card.primary .feat-desc{color:#ede7dc}
   .feat-card:not(.primary) .feat-desc{color:var(--muted)}
   .feat-foot{
     display:flex;
@@ -355,7 +361,7 @@
     border-bottom:1px solid var(--rule);
   }
   .item.in-cart .name-text{color:var(--accent)}
-  .item.unavail{opacity:.48;pointer-events:none}
+  .item.unavail{opacity:.68;pointer-events:none}
   .info{flex:1;min-width:0}
   .name{
     font-weight:600;
@@ -568,30 +574,58 @@
   .footer-links{
     display:flex;
     flex-wrap:wrap;
-    gap:16px;
+    gap:10px 16px;
   }
-  .footer-links button{
+  .footer-links a{
     color:var(--muted);
     text-decoration:underline;
     text-underline-offset:3px;
     font-size:12.5px;
   }
+  .footer-links a:hover{color:var(--accent)}
   footer .warning{
     margin-top:10px;
     font-size:12px;
   }
-  .legal-panel{
-    margin-top:14px;
-    padding:16px;
+
+  /* Cookie / local storage notice banner */
+  .cookie-banner{
+    position:fixed;
+    left:50%;
+    bottom:calc(14px + env(safe-area-inset-bottom));
+    transform:translate(-50%,0);
+    z-index:25;
+    width:min(680px,calc(100% - 28px));
     background:var(--surface);
-    border:1px solid var(--rule);
-    font-size:12.5px;
+    border:1px solid var(--ink);
+    border-radius:2px;
+    padding:14px 16px;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px 16px;
+    font-size:13px;
     color:var(--ink);
-    line-height:1.55;
-    display:none;
   }
-  .legal-panel.show{display:block}
-  .legal-panel b{display:block;margin-bottom:4px}
+  .cookie-banner.hidden{display:none}
+  .cookie-banner p{flex:1 1 260px;line-height:1.45}
+  .cookie-banner a{color:var(--accent);text-underline-offset:2px}
+  .cookie-acts{display:flex;flex-wrap:wrap;gap:8px;flex:none}
+  .cookie-btn{
+    padding:8px 13px;
+    border-radius:2px;
+    font-size:12.5px;
+    font-weight:600;
+    border:1px solid var(--ink);
+    background:transparent;
+    color:var(--ink);
+  }
+  .cookie-btn.accept{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:var(--accent-ink);
+  }
 
   /* Cart bar */
   .cartbar{
@@ -712,7 +746,45 @@
     resize:vertical;
   }
   input:focus,textarea:focus{outline:none;border-color:var(--accent)}
-  .sheet .btns{flex-direction:column;margin-top:20px}
+  .consent-row{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    margin-top:16px;
+    padding:12px;
+    background:var(--surface);
+    border:1px solid var(--rule);
+    border-radius:2px;
+    font-size:13px;
+    line-height:1.45;
+    color:var(--ink);
+    cursor:pointer;
+  }
+  .consent-row.err{border-color:var(--rust)}
+  .consent-row input[type="checkbox"]{
+    width:18px;
+    height:18px;
+    flex:none;
+    margin-top:2px;
+    padding:0;
+    accent-color:var(--accent);
+    cursor:pointer;
+  }
+  .consent-row a{color:var(--accent);text-underline-offset:2px}
+  .consent-err{
+    margin-top:6px;
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--rust);
+    display:none;
+  }
+  .consent-err.show{display:block}
+  .pay-note{
+    margin-top:10px;
+    font-size:12.5px;
+    color:var(--muted);
+  }
+  .sheet .btns{flex-direction:column;margin-top:16px}
 
   .toast{
     position:fixed;
@@ -740,6 +812,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#mainContent">Перейти к меню</a>
 
 <header class="hero">
   <div class="wrap">
@@ -750,12 +823,12 @@
     <div class="hero-main">
       <div>
         <h1 class="anim-hero">Lake Bar</h1>
-        <p class="hero-lead anim-hero">Готовим холодные лимонады, классические и фирменные коктейли, варим кофе. Выберите напитки, укажите место у бассейна или столик, и заказ сам соберётся в сообщение для бара.</p>
+        <p class="hero-lead anim-hero">Готовим холодные лимонады, классические и фирменные коктейли, варим кофе. Выберите напитки, укажите место у бассейна или столик, и текст заказа соберётся в сообщение для бара.</p>
       </div>
       <div class="facts anim-hero" aria-label="О баре в цифрах">
         <div class="fact"><strong id="factCount">11</strong><span id="factLabel">напитков сегодня в наличии</span></div>
-        <div class="fact"><strong>3–5 мин</strong><span>готовим сразу после заказа</span></div>
-        <div class="fact"><strong>2 касания</strong><span>текст заказа подставится сам</span></div>
+        <div class="fact"><strong>Сразу в бар</strong><span>готовим после подтверждения</span></div>
+        <div class="fact"><strong>Без сборов</strong><span>оплата напрямую на месте</span></div>
       </div>
     </div>
   </div>
@@ -772,7 +845,7 @@
   </div>
 </nav>
 
-<main class="wrap">
+<main class="wrap" id="mainContent">
   <section class="featured" id="featured" aria-label="Выбор бара"></section>
 
   <!-- Static pre-rendered menu for instant search indexing (SEO) before live menu.json hydration -->
@@ -891,37 +964,51 @@
     </div>
     <div class="btns">
       <a class="btn primary" data-magnetic href="https://t.me/Cheb_urash" target="_blank" rel="noopener">Открыть Telegram</a>
-      <a class="btn secondary" data-magnetic href="https://pay.cloudtips.ru/p/b596e7d7" target="_blank" rel="noopener">Оставить чаевые</a>
+      <a class="btn secondary" data-magnetic href="https://pay.cloudtips.ru/p/b596e7d7" target="_blank" rel="noopener">Добровольные чаевые</a>
     </div>
   </section>
 
   <footer>
     <div class="footer-row">
       <span>© <span id="year"></span> Lake Bar</span>
-      <div class="footer-links">
-        <button type="button" id="toggleLegal" aria-expanded="false">Условия и данные</button>
-      </div>
+      <nav class="footer-links" aria-label="Правовая информация">
+        <a href="legal.html#privacy">Политика данных</a>
+        <a href="legal.html#terms">Условия и оферта</a>
+        <a href="legal.html#refund">Отмена и возврат</a>
+        <a href="legal.html#cookies">Cookie</a>
+        <a href="legal.html#details">Реквизиты и удаление данных</a>
+      </nav>
     </div>
-    <div class="warning">Чрезмерное употребление алкоголя вредит вашему здоровью.</div>
-    <div class="legal-panel" id="legalPanel">
-      <b>О заказе и данных</b>
-      Эта страница служит справочным меню и не является публичной офертой. Список выбранных напитков хранится только в вашем браузере для формирования сообщения. Заказ подтверждается и оплачивается после переписки в Telegram.
-    </div>
+    <div class="warning">Чрезмерное употребление алкоголя вредит вашему здоровью. Алкогольные напитки строго 18+.</div>
   </footer>
 </div>
 
-<div class="cartbar" id="cartbar" role="region" aria-label="Ваш заказ">
+<div class="cookie-banner hidden" id="cookieBanner" role="region" aria-label="Уведомление о локальном хранилище">
+  <p>Мы не используем рекламные cookie. Браузер может сохранять выбранную корзину локально на вашем устройстве. <a href="legal.html#cookies">Подробнее</a></p>
+  <div class="cookie-acts">
+    <button type="button" class="cookie-btn" id="cookieDeny">Без сохранения</button>
+    <button type="button" class="cookie-btn accept" id="cookieAllow">Сохранять корзину</button>
+  </div>
+</div>
+
+<div class="cartbar" id="cartbar" role="region" aria-label="Ваш заказ" aria-hidden="true" inert>
   <b id="cartcount">Заказ</b>
   <button id="opencart">Оформить</button>
 </div>
 <div class="overlay" id="overlay"></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheettitle">
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheettitle" aria-hidden="true" tabindex="-1" inert>
   <h3><span id="sheettitle">Ваш заказ</span><button id="clearcart">Очистить</button></h3>
   <div id="lines"></div>
   <label for="place">Где вы? (у бассейна, столик, шезлонг)</label>
   <input id="place" placeholder="Например: у бассейна" autocomplete="off">
   <label for="comment">Комментарий</label>
   <textarea id="comment" rows="2" placeholder="Без льда, поменьше сиропа…"></textarea>
+  <label class="consent-row" id="consentRow" for="orderConsent">
+    <input type="checkbox" id="orderConsent">
+    <span id="consentText">Согласен с <a href="legal.html#terms" target="_blank" rel="noopener">условиями заказа</a> и <a href="legal.html#privacy" target="_blank" rel="noopener">политикой данных</a>.</span>
+  </label>
+  <div class="consent-err" id="consentErr" role="alert">Отметьте согласие выше, чтобы открыть Telegram.</div>
+  <p class="pay-note">Оплата напрямую в баре после подтверждения в Telegram. Скрытых комиссий нет.</p>
   <div class="btns">
     <a class="btn primary block" id="sendtg" href="https://t.me/Cheb_urash" target="_blank" rel="noopener">Отправить в Telegram</a>
     <button class="btn ghost block" id="closecart">Вернуться к меню</button>
@@ -929,7 +1016,7 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/animejs/dist/bundles/anime.umd.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs/dist/bundles/anime.umd.min.js" crossorigin="anonymous" defer></script>
 <script>
 const GH_API = 'https://api.github.com/repos/lakebar/lakebar.github.io/contents/menu.json?ref=main';
 const TG_USER = 'Cheb_urash';
@@ -975,8 +1062,28 @@ let DATA = DEFAULT_DATA;
 let ITEM_MAP = {};
 let cart = {};
 let hasHydrated = false;
-try { cart = JSON.parse(localStorage.getItem('lakebar-cart')) || {}; } catch(e) {}
-const save = () => localStorage.setItem('lakebar-cart', JSON.stringify(cart));
+let lastFocus = null;
+const STORAGE_PREF_KEY = 'lakebar-storage-pref';
+const storageAllowed = () => {
+  try { return localStorage.getItem(STORAGE_PREF_KEY) === 'allow'; } catch(e) { return false; }
+};
+const storageDecided = () => {
+  try {
+    return localStorage.getItem(STORAGE_PREF_KEY) === 'allow' || sessionStorage.getItem(STORAGE_PREF_KEY) === 'deny';
+  } catch(e) { return true; }
+};
+if (storageAllowed()) {
+  try { cart = JSON.parse(localStorage.getItem('lakebar-cart')) || {}; } catch(e) {}
+}
+const save = () => {
+  if (!storageAllowed()) return;
+  try { localStorage.setItem('lakebar-cart', JSON.stringify(cart)); } catch(e) {}
+};
+function syncCookieBanner(hasCart){
+  const b = $('#cookieBanner');
+  if (!b) return;
+  b.classList.toggle('hidden', storageDecided() || hasCart);
+}
 const rub = n => Number(n).toLocaleString('ru-RU') + ' ₽';
 const findItem = id => ITEM_MAP[id];
 const plural = (n, f) => f[(n % 10 === 1 && n % 100 !== 11) ? 0 : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? 1 : 2];
@@ -1050,7 +1157,7 @@ function renderFeatured(cats){
   host.innerHTML = `
     <div class="featured-kicker">
       <span>Выбор бара</span>
-      <span>Чаще всего заказывают</span>
+      <span>Фирменные позиции</span>
     </div>
     <div class="featured-grid">${top.map((p, idx) => `
       <article class="feat-card${idx === 0 ? ' primary' : ''}" data-key="${esc(p.item.id)}">
@@ -1158,7 +1265,12 @@ function updateCart(animateCount = false){
   const keys = Object.keys(cart).filter(k => ITEM_MAP[k] && ITEM_MAP[k].available !== false);
   const count = keys.reduce((s, k) => s + cart[k], 0);
   const total = keys.reduce((s, k) => s + (Number(ITEM_MAP[k].price) || 0) * cart[k], 0);
-  $('#cartbar').classList.toggle('show', count > 0);
+  const hasAlc = keys.some(k => (ITEM_MAP[k].tags || []).includes('alc'));
+  const bar = $('#cartbar');
+  bar.classList.toggle('show', count > 0);
+  bar.setAttribute('aria-hidden', String(count === 0));
+  bar.inert = count === 0;
+  syncCookieBanner(count > 0);
   const cc = $('#cartcount');
   cc.textContent = `${count} ${plural(count, ['позиция', 'позиции', 'позиций'])}` + (total ? ` · ${rub(total)}` : '');
   if (animateCount && count > 0) runAnim(cc, { scale: [1.08, 1], duration: 220, ease: 'outQuad' });
@@ -1169,6 +1281,10 @@ function updateCart(animateCount = false){
       <div class="stepper"><button data-act="dec" aria-label="Убрать">−</button><output>${cart[k]}</output><button data-act="inc" aria-label="Добавить">+</button></div>
     </div>`;
   }).join('');
+  $('#consentText').innerHTML = (hasAlc
+    ? 'Подтверждаю, что мне 18+ лет, и согласен с '
+    : 'Согласен с ') +
+    '<a href="legal.html#terms" target="_blank" rel="noopener">условиями заказа</a> и <a href="legal.html#privacy" target="_blank" rel="noopener">политикой данных</a>.';
   if (!count) closeSheet();
   updateTgLink();
 }
@@ -1191,8 +1307,28 @@ function updateTgLink(){
 }
 
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 3200); }
-function openSheet(){ $('#sheet').classList.add('show'); $('#overlay').classList.add('show'); }
-function closeSheet(){ $('#sheet').classList.remove('show'); $('#overlay').classList.remove('show'); }
+function openSheet(){
+  lastFocus = document.activeElement;
+  const sh = $('#sheet');
+  sh.inert = false;
+  sh.setAttribute('aria-hidden', 'false');
+  sh.classList.add('show');
+  $('#overlay').classList.add('show');
+  $('#consentRow').classList.remove('err');
+  $('#consentErr').classList.remove('show');
+  requestAnimationFrame(() => sh.focus({ preventScroll: true }));
+}
+function closeSheet(){
+  const sh = $('#sheet');
+  const wasOpen = sh.classList.contains('show');
+  sh.classList.remove('show');
+  sh.setAttribute('aria-hidden', 'true');
+  sh.inert = true;
+  $('#overlay').classList.remove('show');
+  if (wasOpen && lastFocus && typeof lastFocus.focus === 'function' && !lastFocus.closest('[inert]')) {
+    lastFocus.focus();
+  }
+}
 
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]');
@@ -1204,10 +1340,29 @@ document.addEventListener('click', e => {
     if (sec) sec.scrollIntoView();
   }
 });
+$('#tabs').addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  const tabs = Array.from(document.querySelectorAll('.tab'));
+  const idx = tabs.indexOf(document.activeElement);
+  if (idx < 0) return;
+  e.preventDefault();
+  const next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+  next.focus();
+  next.click();
+});
 $('#opencart').onclick = openSheet;
 $('#closecart').onclick = closeSheet;
 $('#overlay').onclick = closeSheet;
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeSheet(); return; }
+  if (e.key === 'Tab' && $('#sheet').classList.contains('show')) {
+    const focusables = Array.from($('#sheet').querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled])'));
+    if (!focusables.length) return;
+    const first = focusables[0], last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+});
 $('#clearcart').onclick = () => {
   cart = {};
   save();
@@ -1216,15 +1371,36 @@ $('#clearcart').onclick = () => {
 };
 $('#place').oninput = updateTgLink;
 $('#comment').oninput = updateTgLink;
-$('#sendtg').onclick = () => {
+$('#orderConsent').onchange = () => {
+  if ($('#orderConsent').checked) {
+    $('#consentRow').classList.remove('err');
+    $('#consentErr').classList.remove('show');
+  }
+};
+$('#sendtg').onclick = e => {
+  if (!$('#orderConsent').checked) {
+    e.preventDefault();
+    $('#consentRow').classList.add('err');
+    $('#consentErr').classList.add('show');
+    $('#orderConsent').focus();
+    return;
+  }
   const text = orderText();
   $('#sendtg').href = `https://t.me/${TG_USER}?text=${encodeURIComponent(text)}`;
   if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
 };
-$('#toggleLegal').onclick = () => {
-  const p = $('#legalPanel');
-  const open = p.classList.toggle('show');
-  $('#toggleLegal').setAttribute('aria-expanded', open);
+$('#cookieAllow').onclick = () => {
+  try { localStorage.setItem(STORAGE_PREF_KEY, 'allow'); } catch(e) {}
+  save();
+  syncCookieBanner(Object.keys(cart).length > 0);
+};
+$('#cookieDeny').onclick = () => {
+  try {
+    sessionStorage.setItem(STORAGE_PREF_KEY, 'deny');
+    localStorage.removeItem(STORAGE_PREF_KEY);
+    localStorage.removeItem('lakebar-cart');
+  } catch(e) {}
+  syncCookieBanner(Object.keys(cart).length > 0);
 };
 
 // Subtle cursor-responsive CTA buttons on desktop pointers (inspired by Motion)

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Правовая информация и политика данных: Lake Bar</title>
+<meta name="description" content="Политика конфиденциальности, условия использования онлайн-меню, политика cookie и локального хранилища, условия отмены и возврата, лицензии и контакты Lake Bar.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#f4efe6">
+<link rel="canonical" href="https://lakebar.github.io/legal.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%231e433b'/><text x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='30' font-weight='600' fill='%23f4efe6'>LB</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4efe6;
+    --surface:#ebe4d7;
+    --ink:#1d1b18;
+    --muted:#524b40;
+    --rule:#d3c8b4;
+    --accent:#1e433b;
+    --accent-ink:#f4efe6;
+    --font:'Golos Text',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    --font-serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;background:var(--bg)}
+  body{
+    font-family:var(--font);
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:64px;
+  }
+  a{color:var(--accent);text-underline-offset:3px}
+  button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .skip-link{
+    position:absolute;left:-9999px;top:0;
+    background:var(--accent);color:var(--accent-ink);
+    padding:10px 16px;font-weight:600;text-decoration:none;z-index:100;
+  }
+  .skip-link:focus{left:12px;top:12px}
+  .wrap{max-width:780px;margin:0 auto;padding:0 22px}
+
+  header{
+    padding:36px 0 28px;
+    border-bottom:1px solid var(--ink);
+  }
+  .back{
+    display:inline-block;
+    font-size:13px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    text-decoration:none;
+    color:var(--muted);
+    margin-bottom:18px;
+  }
+  .back:hover{color:var(--accent)}
+  h1{
+    font-family:var(--font-serif);
+    font-weight:600;
+    font-size:clamp(38px,8vw,56px);
+    line-height:1.02;
+  }
+  .updated{
+    margin-top:10px;
+    font-size:13.5px;
+    color:var(--muted);
+  }
+
+  nav.toc{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 18px;
+    padding:18px 0;
+    border-bottom:1px solid var(--rule);
+    font-size:13.5px;
+  }
+  nav.toc a{
+    text-decoration:none;
+    color:var(--muted);
+    font-weight:500;
+  }
+  nav.toc a:hover{color:var(--accent);text-decoration:underline}
+
+  section{
+    padding:30px 0;
+    border-bottom:1px solid var(--rule);
+    scroll-margin-top:24px;
+  }
+  h2{
+    font-family:var(--font-serif);
+    font-weight:600;
+    font-size:30px;
+    line-height:1.1;
+    margin-bottom:12px;
+  }
+  p{font-size:15px;margin-top:10px;color:var(--ink)}
+  ul{margin:10px 0 0 20px;display:grid;gap:6px;font-size:15px}
+  .note-box{
+    margin-top:14px;
+    padding:16px 18px;
+    background:var(--surface);
+    border:1px solid var(--rule);
+    font-size:14px;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    margin-top:14px;
+    padding:11px 18px;
+    border-radius:2px;
+    font-size:14px;
+    font-weight:600;
+    border:1px solid var(--accent);
+    background:var(--accent);
+    color:var(--accent-ink);
+    text-decoration:none;
+  }
+  .btn.secondary{
+    background:transparent;
+    color:var(--ink);
+    border-color:var(--ink);
+  }
+  .status{
+    margin-top:10px;
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--accent);
+    min-height:20px;
+  }
+  footer{
+    padding-top:26px;
+    font-size:13px;
+    color:var(--muted);
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к тексту</a>
+
+<div class="wrap">
+  <header>
+    <a class="back" href="./">&larr; Вернуться в меню Lake Bar</a>
+    <h1>Правовая информация</h1>
+    <p class="updated">Актуальная редакция от 22 декабря 2026 года · Сайт https://lakebar.github.io/</p>
+  </header>
+
+  <nav class="toc" aria-label="Разделы документа">
+    <a href="#terms">Условия и оферта</a>
+    <a href="#refund">Отмена и возврат</a>
+    <a href="#privacy">Политика данных</a>
+    <a href="#cookies">Cookie и хранилище</a>
+    <a href="#children">Возраст 18+ и дети</a>
+    <a href="#delete">Удаление данных</a>
+    <a href="#licenses">Лицензии и сервисы</a>
+    <a href="#details">Контакты и реквизиты</a>
+  </nav>
+
+  <main id="content">
+    <section id="terms">
+      <h2>1. Условия использования и статус оферты</h2>
+      <p>Настоящая страница и меню Lake Bar носят информационно-справочный характер и не являются публичной офертой в смысле статьи 437 Гражданского кодекса РФ.</p>
+      <p>На сайте не принимается онлайн-оплата и не начисляются скрытые комиссии или сервисные сборы. Выбор напитков в корзине лишь формирует черновик сообщения для отправки в Telegram. Наличие, итоговая стоимость (при её указании) и время приготовления подтверждаются барменом в переписке.</p>
+      <p>Ссылка «Добровольные чаевые» ведёт на внешний сервис CloudTips и используется исключительно по желанию гостя.</p>
+    </section>
+
+    <section id="refund">
+      <h2>2. Отмена заказа и возврат средств</h2>
+      <p>Вы можете отменить или изменить заказ в переписке Telegram в любой момент до начала приготовления напитка.</p>
+      <p>Если напиток приготовлен с нарушением состава или ненадлежащего качества, сообщите об этом бармену сразу при получении: мы бесплатно переделаем напиток или вернём его стоимость в соответствии с Законом РФ «О защите прав потребителей».</p>
+    </section>
+
+    <section id="privacy">
+      <h2>3. Политика обработки и защиты данных</h2>
+      <p>Мы придерживаемся принципа минимизации данных: сайт не запрашивает имя, телефон, электронную почту, платёжные реквизиты или геолокацию, а также не передаёт данные в рекламные сети.</p>
+      <ul>
+        <li>Текст заказа, место подачи и комментарий, которые вы вводите в форме на сайте, остаются только в вашем браузере и не отправляются на наш сервер.</li>
+        <li>Передача текста заказа происходит только по вашему действию, когда вы сами открываете Telegram и нажимаете кнопку отправки в чате.</li>
+        <li>Мы не ведём рекламных рассылок по email или SMS и не подписываем гостей на уведомления. Если вы общались с баром в Telegram, вы можете в любой момент прекратить переписку или написать «Стоп».</li>
+      </ul>
+    </section>
+
+    <section id="cookies">
+      <h2>4. Политика cookie и локального хранилища</h2>
+      <p>Сайт Lake Bar не устанавливает рекламных, аналитических или отслеживающих cookie-файлов.</p>
+      <p>Для удобства гостя браузер может сохранять две технические записи в <code>localStorage</code> на вашем устройстве:</p>
+      <ul>
+        <li><code>lakebar-cart</code>: список выбранных напитков, чтобы корзина не сбросилась при случайном обновлении страницы.</li>
+        <li><code>lakebar-storage-pref</code>: ваш выбор из уведомления внизу страницы (разрешать локальное сохранение корзины или держать её только в оперативной памяти вкладки).</li>
+      </ul>
+      <p>Вы можете отказаться от локального сохранения в уведомлении на главной странице или очистить сохранённые записи ниже.</p>
+    </section>
+
+    <section id="children">
+      <h2>5. Ограничение 18+ и данные несовершеннолетних</h2>
+      <p>Алкогольные коктейли (раздел «Коктейли», позиции с меткой «18+») предназначены строго для гостей старше 18 лет. При заказе алкогольных напитков в форме требуется явное подтверждение возраста, а при выдаче бармен вправе попросить документ, удостоверяющий личность.</p>
+      <p>Сайт не предназначен для сбора персональных данных несовершеннолетних. Если вы родитель или законный представитель и считаете, что ребёнок передал какие-либо данные в переписке с баром, напишите нам в Telegram для немедленного удаления.</p>
+    </section>
+
+    <section id="delete">
+      <h2>6. Удаление данных по запросу</h2>
+      <p>Все локальные данные сайта хранятся только в вашем браузере и удаляются мгновенно по кнопке ниже. Для удаления истории переписки в Telegram вы можете очистить чат у себя и у собеседника либо написать запрос в Telegram на <a href="https://t.me/Cheb_urash" target="_blank" rel="noopener">@Cheb_urash</a>.</p>
+      <button type="button" class="btn" id="clearLocalData">Удалить данные из этого браузера</button>
+      <div class="status" id="clearStatus" role="status" aria-live="polite"></div>
+    </section>
+
+    <section id="licenses">
+      <h2>7. Лицензии и сторонние сервисы</h2>
+      <p>На сайте не используются сторонние аналитические трекеры (Google Analytics, Яндекс.Метрика, рекламные пиксели) и чужие стоковые фотографии. Используются только открытые ресурсы с коммерчески допустимыми лицензиями:</p>
+      <ul>
+        <li>Шрифты <strong>Cormorant Garamond</strong> и <strong>Golos Text</strong> (Google Fonts): лицензия SIL Open Font License (OFL 1.1).</li>
+        <li>Библиотека анимаций <strong>Anime.js</strong> (подключается через jsDelivr CDN): лицензия MIT.</li>
+        <li>Загрузка актуального списка наличия напитков: публичный файл <code>menu.json</code> на GitHub Pages / GitHub API (только чтение, без передачи данных гостя).</li>
+        <li>Внешние переходы по инициативе гостя: Telegram (<code>t.me</code>) и сервис чаевых CloudTips (<code>pay.cloudtips.ru</code>), которые действуют по собственным политикам конфиденциальности.</li>
+      </ul>
+    </section>
+
+    <section id="details">
+      <h2>8. Контакты и реквизиты</h2>
+      <div class="note-box">
+        <p style="margin-top:0"><strong>Название заведения:</strong> Lake Bar</p>
+        <p><strong>Связь и обращения по заказам и данным:</strong> Telegram <a href="https://t.me/Cheb_urash" target="_blank" rel="noopener">@Cheb_urash</a></p>
+        <p><strong>Юридические реквизиты:</strong> предоставляются гостю по запросу у бармена или в чате Telegram (владелец может указать здесь наименование ИП/ООО, ИНН, ОГРНИП и фактический адрес).</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="./">&larr; Назад к меню Lake Bar</a>
+  </footer>
+</div>
+
+<script>
+document.getElementById('clearLocalData').onclick = () => {
+  try {
+    localStorage.removeItem('lakebar-cart');
+    localStorage.removeItem('lakebar-storage-pref');
+    document.getElementById('clearStatus').textContent = 'Локальные данные меню в этом браузере удалены.';
+  } catch (e) {
+    document.getElementById('clearStatus').textContent = 'Хранилище браузера недоступно или уже пусто.';
+  }
+};
+</script>
+</body>
+</html>
